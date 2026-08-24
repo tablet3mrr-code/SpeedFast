@@ -1,0 +1,24 @@
+public abstract class Pedido {
+
+    protected String idPedido;
+    protected String direccionEntrega;
+    protected double distanciaKm;
+
+    public Pedido(String idPedido, String direccionEntrega, double distanciaKm) {
+        this.idPedido = idPedido;
+        this.direccionEntrega = direccionEntrega;
+        this.distanciaKm = distanciaKm;
+    }
+
+    public void mostrarResumen() {
+        System.out.println("Dirección: " + direccionEntrega);
+
+        if (distanciaKm == (int) distanciaKm) {
+            System.out.println("Distancia: " + (int) distanciaKm + " km");
+        } else {
+            System.out.println("Distancia: " + distanciaKm + " km");
+        }
+    }
+
+    public abstract int calcularTiempoEntrega();
+}
